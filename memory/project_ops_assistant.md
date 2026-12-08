@@ -19,3 +19,5 @@ can't read the Mac, so memory had to live in git. Private repo because memory na
 **Still to build:** findings ledger in the portal (alert on open/worsen/overdue, not digest), cloud routines
 (event wake-up via API trigger, daily 08:00 silent-if-quiet, weekly deep review + GitHub scout), Slack delivery.
 Related: [[project-inbound-portal]], [[feedback-concise-replies]], [[ref-portal-mcp-vercel-firewall-ai-bots]]
+
+**Ledger shipped 8 Dec 2026 (portal commit dbf5aca):** `/api/cron/assistant-ledger` every 30 min → `assistant_findings` (current), `assistant_finding_events` (history), `assistant_ledger_runs`. Sources v1: watchdog_incidents, invariant_test_runs failures, notifications open >7d per source (lib/assistant/collectors.ts — add collectors there). Sends only "overdue" Slack reminders (sources already alert on their own transitions) and wakes the routine via ASSISTANT_WAKE_URL / ASSISTANT_WAKE_TOKEN / ASSISTANT_WAKE_HEADERS env (critical opens/worsens, 6h per-finding cooldown, max 4/day). Patch 2026-12-08a needs applying.

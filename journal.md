@@ -6,7 +6,8 @@ Format: `YYYY-MM-DD — item — evidence — owner`.
 ## Open
 
 - 2026-12-08 — Camille's portal MCP connections (20–30 Nov) never worked; all pre-date the firewall fix — `mcp_oauth_tokens.last_used_at` null on all her tokens — Camille to reconnect once
-- 2026-12-08 — Assistant build: findings ledger in portal, cloud routines (event wake-up, daily, weekly), Slack delivery — not started — Yasin/Claude
+- 2026-12-08 — Findings ledger shipped (portal dbf5aca, cron every 30 min) but patch `supabase/patches/2026-12-08a_assistant_findings.sql` must be pasted into the Supabase SQL editor; until then the watchdog will flag 'Assistant findings ledger' stale — Yasin
+- 2026-12-08 — Assistant build remaining: cloud routines (event wake-up via ASSISTANT_WAKE_URL/TOKEN, daily, weekly), Slack delivery to Yasin — Yasin/Claude
 
 ## Decisions
 
