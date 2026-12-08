@@ -15,3 +15,5 @@ Re-stated 5 Nov 2026 after several long answers: headed sections, bullets of cav
 **Why:** wants to cut credit spend "but not at a detriment to our work"; clarity of findings still matters more than brevity.
 
 **How to apply:** every session. Never drop evidence, numbers or caveats to save words; cut padding instead. Suggest a fresh session when switching to an unrelated task. Related: [[pref_push_straight_to_main]], [[user_profile]].
+
+**8 Dec 2026:** Yasin said to use Codex at my discretion whenever a second opinion is worth having — no need to ask first. Still don't fan out for trivial checks.
