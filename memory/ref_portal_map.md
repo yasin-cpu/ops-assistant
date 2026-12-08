@@ -38,3 +38,23 @@ tables, so it's stale as an operational bible. The connector's `data_sources` da
 A watchdog incident with `fingerprint pending:error` never alerted (wms-order-flow-watch, 7 Dec).
 
 See [[project_inbound_portal]], [[feedback_portal_ui_consistency_not_redesign]], [[feedback_keep_portal_page_names]].
+
+**Live walk, 8 Dec 2026 ~18:00 UTC (as Yasin, admin):**
+- Freshness strip: DWOR as at 24 Nov (stale), Putaway 7 Dec, Open POs 05:32, Receipts 00:00. Inbound
+  Deliveries' GXO record CSV was last uploaded 28 Jul; the page now runs mainly on the 2,546
+  supplier-portal bookings.
+- The same name shows different numbers: "Open stock anomalies" is 3,692 on the dashboard but
+  "Stock anomalies" is 606 on /stock. "COPACK stale" is 425 lots on the dashboard but "COPACK stuck"
+  is 16 items on /stock-anomalies.
+- The Stuck-holds card read 0 because the detector selected a non-existent `inventory_holds.created_at`
+  and fetchAll swallowed the error. Fixed in portal 630d568. fetchAll's default swallow-on-error in
+  lib/anomalies/detectors.ts may hide more of these.
+- Slow at 18:00: /api/gxo-sla 27s, plus Lookup panels, Mass Balance, Inbound Forecast, VoC, Supplier
+  Issues, EU and Data Sources all past their "usually 2s". Cause not verified.
+- Label drift: home card says "ISF Search" (renamed Lookup 26 Oct); Holding Locations sits under OPS in
+  the main nav but RELABELLING in its own sidebar and eyebrow; /pipeline titles itself "Order Status"
+  (eyebrow OPS) while the nav lists it as Pipeline under Customer Wellbeing; /stock has two tab rows.
+- P&L w/c 30 Nov: £204.3k, shown as 82.1% adverse to flex on total, per order AND per unit alike
+  (looks like a flex-basis problem rather than real overspend; unverified); 1,274 unmapped lines.
+- Expired Hold contains batches with future expiries (e.g. MMT-GFWPIP-C, Apr 2028, at COPACKMEZZ), so
+  GXO's "Expired" means "under their minimum-life rule", not literally expired; worth confirming.
