@@ -5,6 +5,10 @@ Format: `YYYY-MM-DD — item — evidence — owner`.
 
 ## Open
 
+- 2026-12-08 — CRITICAL: `wms-order-flow-watch` erroring "statement timeout" since 2026-12-07 13:30 UTC, never alerted (watchdog_incidents.alerted_at null); dead-order-processor detector likely blind — Yasin
+- 2026-12-08 — `inventory-daily-pfs` (Snowflake netted stock) stale, newest stock day 64.5h at 16:30 UTC; opened 12:00 UTC (watchdog_incidents) — Yasin
+- 2026-12-08 — Bell backlog >7 days: short_dated 111, inventory_holds 61, inbound_issues 49 (assistant_findings notifications:*) — Yasin
+- 2026-12-08 — 'Assistant findings ledger' stale "no runs recorded" at 16:30; ledger wrote events 16:37 so patch looks applied; expect to clear — verify next run
 - 2026-12-08 — Findings ledger shipped (portal dbf5aca, cron every 30 min) but patch `supabase/patches/2026-12-08a_assistant_findings.sql` must be pasted into the Supabase SQL editor; until then the watchdog will flag 'Assistant findings ledger' stale — Yasin
 - 2026-12-08 — Assistant build remaining: cloud routines (event wake-up via ASSISTANT_WAKE_URL/TOKEN, daily, weekly), Slack delivery to Yasin — Yasin/Claude
 
