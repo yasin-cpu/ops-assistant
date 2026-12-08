@@ -1,0 +1,33 @@
+---
+name: project-relabelling-inbound-forecast
+description: Relabelling Inbound Forecast page in inbound-portal — forecasts SKUs/units arriving into the label project by day/week for resource planning.
+metadata: 
+  node_type: memory
+  type: project
+  originSessionId: 8dec232d-d616-410e-a110-7ecaee7c1739
+---
+
+Feature added to [[project-inbound-portal]] (relabelling module, part of [[project-healf-relabelling]]). New page `/relabelling/inbound-forecast` + route `GET /api/relabelling/inbound-forecast` that cross-references the GXO "Products to Send" SKU list (`relab_products_to_send`, the table from [[project-missed-relabelling-detector]]) against live PO estimated delivery dates (`healfops_pos` × `healfops_po_products`), bucketing **outstanding units** (`max(ordered−received,0)`) on open POs (Draft/In Progress) by delivery **day and week**. Overdue POs (ETA passed, still open) are their own pinned amber bucket. Read-only, **no migration**.
+
+**Built 4 Aug 2026** in git worktree `~/ClaudeProjects/inbound-portal-forecast` on branch `relabelling-inbound-forecast`. **Merged to `main` 5 Aug 2026** (fast-forward push `HEAD:main`, no PR — env had no `gh`/token, so it went in via direct push after Yasin authorised it; Vercel auto-deploys `main`). tsc clean; route aggregation verified to match the DB via SQL. Still worth a click-through in the deployed app to confirm the UI renders (was only logic-verified offline).
+
+**Key finding for resource planning:** the overdue backlog (~73k units / ~360 SKUs as of 4 Aug) dwarfs the clean forward 4-week pipeline (~21k). Much of it is likely POs physically received but never closed out (stale ETAs on open `In Progress` POs) — a data-quality issue at source, not 73k of real inbound work. The page surfaces overdue separately so it's visible without distorting future weeks.
+
+**Depends on** `relab_products_to_send` staying fresh — still the one-off 476-row seed unless the hourly refresh env `RELAB_PRODUCTS_SHEET_CSV_URL` was wired (open pending item in [[project-missed-relabelling-detector]]). If that seed goes stale, the forecast's SKU universe goes stale too. Full detail in the repo's `CONTEXT.md` §17 "Inbound Forecast".
+
+**Extended 7 Sep 2026 (commit `0314ca1`, direct push to `main`) at the request of a downstream consumer of the export:**
+- **Export is now one row per PO per SKU**, not one per SKU, with a new `po_ref` column (= `healfops_pos.id`, see [[ref-healfops-po-reference]]), `next_eta` = that PO's own ETA, and `pos` fixed at 1 so the column still sums to the old total. The per-SKU shape collapsed POs months apart into one `next_eta`, which made PO-level ageing of the backlog impossible downstream.
+- Join/bucketing extracted from the route into `lib/relabelling/inboundForecast.ts`; CSV serialiser into `lib/relabelling/inboundForecastCsv.ts`. The page button and the cron **share the serialiser** — keep it that way, do not fork it.
+- New `GET/POST /api/cron/relab-forecast-export` (vercel.json, `0 7 * * 1` = Mon 07:00 **UTC**, so 08:00 UK in BST) POSTs the CSV to an external Google Apps Script endpoint. **Inert until `RELAB_FORECAST_EXPORT_URL` + `RELAB_FORECAST_EXPORT_TOKEN` are set in Vercel**, and host-allow-listed to `script.google.com`. Env vars were deliberately left unset for Yasin to decide — this is company PO/SKU data leaving Healf infrastructure to a third-party script.
+
+**Overdue backlog as of 7 Sep 2026** (up sharply from the ~73k of 4 Aug): **126,123 overdue units**, of which **116,782 are 4+ weeks overdue** across 1,279 PO-rows, oldest ETA **21 Jan 2026**. Still believed to be mostly received-but-never-closed POs rather than real inbound work — the stale-ETA data-quality issue above, now visible per-PO.
+
+**Rebuilt on arrival confidence, 29 Sep 2026** (commit `cb7d80a`, direct push to `main`; patch `supabase/patches/2026-09-29a_relab_inbound_forecast_confidence.sql`). The "mostly received-but-never-closed" suspicion above was right, and is now measured rather than believed. The whole join moved into `public.relab_inbound_forecast(p_slip_days, p_dead_days, p_day_horizon_days)` — the TypeScript is a thin caller; the SQL function's header comment is the authoritative write-up.
+
+- **The old page under-reported by ~21%.** It paged `healfops_po_products` 1,000 rows at a time with **no ORDER BY**; at ~12,900 relabelling lines that is 13 pages in an unstable order, so rows were dropped and duplicated between them. 135,420 shown vs 172,636 actual on 29 Sep. Any other surface still paginating PostgREST without an ORDER BY has the same bug — see [[ref-postgrest-unordered-pagination]].
+- **Empirical death threshold, n=7,511** (every PO with a 2026 ETA that ever received stock): ETA→receipt lag ≤30d for **99.6%**, ≤60d for **100.0%**, worst case ever **69 days**. So a line >60d past ETA with no receipt is finished, not late. `p_dead_days` defaults to 60 for that reason; the page exposes 1/2/3/6 months.
+- **Every open (PO, SKU) line now carries a disposition**, first match wins: `booked` (delivery slot held → forecast on the SLOT date, not the PO ETA) · `landed` (a matched delivery already has a `date_of_arrival`) · `due` · `slipping` (≤30d) · `ageing` (30–60d) · `leapfrogged` (nothing received here while the same SKU was received **more recently** on another PO) · `short_closed` (part-received then silent >60d) · `stale`. First four are the forecast; last four are a separate **Not coming** tab.
+- **Sizing on 29 Sep 2026:** 205,803 outstanding units total → forecast **73,735** (booked 1,710 · chasing 39,600) and not-coming **132,068** across 803 POs — landed **55,947**, leapfrogged **52,946**, short-shipped **15,608**, stale **7,567**. Reconciled to zero unaccounted units.
+- **`deliveries.po_number` is free text** ("PO-8912116, 8912246", "PO# 8700517 and PO-8700612"): 64,090 of 78,751 rows are a clean single ref. Every ≥4-digit run is treated as a candidate PO ref, guarded by `date_of_arrival >= po.created_at`. `delivery_pos` exists but is effectively empty (1 row) — do not rely on it to decompose multi-PO deliveries.
+- **Trap:** `healfops_booking_state` is one row per **booking**, not per PO (1,142 rows over 1,012 POs). Left joining it raw fans PO lines into duplicates — it inflated the first cut by 1,227 units. Collapse it with `bool_or` per `purchase_order_id` first. Same shape of trap as [[ref-gxo-stock-file-runid-resend]].
+- CSV gained `disposition`, `expected_date`, `booked_slot`, `landed_on`, `days_overdue`, **appended** so a positional reader still finds the original nine columns. `ForecastView` gained `'action'` so a Not-coming export can't be re-summed as arriving stock.

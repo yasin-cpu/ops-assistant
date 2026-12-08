@@ -1,0 +1,21 @@
+---
+name: project-ops-assistant
+description: Yasin's persistent ops assistant — private repo at ~/ClaudeProjects/assistant holds CLAUDE.md, journal.md and this memory dir (symlinked)
+metadata:
+  type: project
+---
+
+Set up 8 Dec 2026. `~/ClaudeProjects/assistant` is the assistant's home: `CLAUDE.md` (identity, sources, rules),
+`journal.md` (open flags / decisions / closed — short-term memory), and `memory/` (this directory).
+
+**Memory is now in that repo.** `~/.claude/projects/-Users-yasinrayes-ClaudeProjects/memory`,
+`...-inbound-portal/memory` and `...-assistant/memory` are symlinks to `~/ClaudeProjects/assistant/memory`,
+so local sessions and cloud routines share one brain. After writing memory, commit and push the assistant repo.
+Pre-move backup: scratchpad tarball from that session (temporary); git history is the real backup.
+
+**Why:** Yasin wants an always-on assistant that is up to speed, not a blank-slate ea-setup; cloud routines
+can't read the Mac, so memory had to live in git. Private repo because memory names colleagues and suppliers.
+
+**Still to build:** findings ledger in the portal (alert on open/worsen/overdue, not digest), cloud routines
+(event wake-up via API trigger, daily 08:00 silent-if-quiet, weekly deep review + GitHub scout), Slack delivery.
+Related: [[project-inbound-portal]], [[feedback-concise-replies]], [[ref-portal-mcp-vercel-firewall-ai-bots]]

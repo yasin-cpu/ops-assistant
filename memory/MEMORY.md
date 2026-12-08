@@ -1,0 +1,113 @@
+# Memory Index
+
+- [Push straight to main](pref_push_straight_to_main.md) — push direct to main, typecheck first
+- [User profile](user_profile.md) — Yasin, Logistics Executive
+- [Concise replies](feedback_concise_replies.md) — save credit: tight replies, cheap checks, no fan-out
+- [Inbound Portal project](project_inbound_portal.md) — Healf logistics portal; Next.js + Supabase + Vercel
+- [Healf relabelling project](project_healf_relabelling.md) — relabelling module, replaces Sheets workflow
+- [Complaint dashboard project](project_complaint_dashboard.md) — CPHTU per 100k; Shopify order→SKU enrichment
+- [P&L module](project_pnl_module.md) — GXO fulfilment cost P&L; SKU allocation deferred
+- [Supplier Issues automation](project_supplier_issues_automation.md) — automated (ticket, SKU) incident register, shadow-first
+- [Missed-relabelling detector](project_missed_relabelling_detector.md) — US products skipping relabelling; migration pending
+- [Relabelling Inbound Forecast](project_relabelling_inbound_forecast.md) — arrival-confidence ladder; 60d past ETA = dead
+- [Inbound Forecast v2](project_inbound_forecast_v2.md) — engine v2.6.x; confirmed_qty=0 never receives
+- [Trace Dashboard](project_trace_dashboard.md) — batch traceability; never join lot namespaces directly
+- [Complaints order-# table split](ref_complaints_order_number_split.md) — order # on spine, often null on contacts
+- [WMS order-flow flag](project_wms_order_flow_flag.md) — dead order-processor detector; 3h floor
+- [Shopify PFS qty doubling](ref_shopify_pfs_qty_doubling.md) — PFS qty can be 2x; check locations qty
+- [POSM data caveats](ref_posm_data_caveats.md) — Week Usage unreliable; use count deltas
+- [Warehouse Optimisation](project_warehouse_optimisation.md) — /pnl/warehouse consolidation model, ~£91k/yr
+- [Shopify product status sources](ref_shopify_product_status_sources.md) — use shopify_products_api, not Matrixify
+- [GXO inventory ledger feed](project_gxo_inventory_ledger_feed.md) — live GXO movements; relay + reason codes pending
+- [Splits cause taxonomy](project_splits_cause_taxonomy.md) — cause buckets; only gxo_pack_split billable
+- [Pipeline split origin](ref_pipeline_split_origin.md) — >1 gxo_order_number = upstream split, not GXO
+- [healfops PO reference](ref_healfops_po_reference.md) — healfops_pos.id is the PO ref
+- [GXO lot vs batch namespaces](ref_gxo_lot_batch_namespaces.md) — lot = LPN at receipt, batch on outbound
+- [FEFO snapshot proof](project_fefo_snapshot_proof.md) — FEFO judges the replen, not the pick
+- [GXO stock-file RUN_ID re-sends](ref_gxo_stock_file_runid_resend.md) — re-sends get a new RUN_ID; don't sum runs
+- [PFSweb report emails](ref_pfsweb_report_emails.md) — GXO reports hourly from svc_ibi_report; check mailbox
+- [Trace baseline = WMS position](ref_trace_baseline_is_wms_position.md) — baseline = WMS position; WTHN-FF90 stays 20,230,601
+- [GXO LPN encodes receipt date](ref_gxo_lpn_encodes_receipt_date.md) — plate = L+YY+day-of-year+serial
+- [SKU → supplier lookup](ref_sku_supplier_lookup.md) — dim_skus→dim_suppliers, else vendor
+- [Shopify lot requirement flag](ref_shopify_lot_requirement_flag.md) — use OAuth metafields mirror, not Matrixify
+- [Organic certification source](ref_organic_certification_source.md) — relab_labels.organic on tsku_code
+- [Delisted stock actions](project_delisted_stock_actions.md) — /stock/actions; 5 agreed actions per SKU
+- [Stock pockets & hold overlap](ref_stock_pockets_and_hold_overlap.md) — holds/putaway are slices of wms_stock
+- [Trace batch re-key variance](ref_trace_batch_rekey_variance.md) — 47% of batch variance cancels within SKUs
+- [Trace reconcile window snapping](ref_trace_reconcile_window_snapping.md) — windows must start at the snapped date
+- [Copack location split](ref_copack_location_split.md) — COPACK / COPACKMEZZ / COPACKRET; match normalised
+- [GXO ledger IQ transactions](ref_gxo_ledger_iq_transactions.md) — IQ = putaway; GXO under-books receipts
+- [Trace variance attribution](ref_trace_variance_attribution.md) — 75% of variance named, 25% unattributed
+- [HealfOps receipt data](ref_healfops_receipt_data.md) — last_received_at fully populated; read raw first
+- [Receipt variances: GXO vs HealfOps](ref_receipt_variances_gxo_vs_healfops.md) — 72,329 units missing from GXO receipt file
+- [Stock file is mid-day](ref_trace_stock_file_is_midday.md) — mid-day cut; asymmetric windows
+- [GXO returns = processed returns](ref_gxo_returns_are_processed_returns.md) — returns feed double-counts; GWP ships normally
+- [GXO stock file generations](ref_gxo_stock_file_generations.md) — batched file only from 17 Apr 2026
+- [WMS bad-stock warehouse](ref_wms_bad_stock_warehouse.md) — good/bad on warehouse; not all BAZ-prefixed
+- [PostgREST unordered pagination](ref_postgrest_unordered_pagination.md) — always .order() with .range()
+- [Outbound analytics sources](ref_outbound_analytics_sources.md) — which table covers which window
+- [Healf outbound shape](ref_healf_outbound_shape.md) — peak multiples, lines per order, returns rate
+- [dim_skus case-sensitive key](ref_dim_skus_case_sensitive_key.md) — case-sensitive PK; normalised joins fan out
+- [PostgREST NOT IN drops NULLs](ref_postgrest_not_in_drops_nulls.md) — .not(in) drops NULLs; add is.null
+- [Keep portal page names](feedback_keep_portal_page_names.md) — never rename pages or tabs
+- [Healf on-site role](project_healf_onsite_role.md) — oversight role; cut-offs are GXO's
+- [Portal analytics: no PostHog](ref_portal_analytics_posthog_not_loaded.md) — use Vercel Analytics + lib/track.ts
+- [Case desk direction](project_case_desk.md) — Oct 2026 redesign; v1 look; schema awaiting sign-off
+- [HALO feed](project_halo_feed.md) — factory API every 2 min; batchNumber not unique
+- [GXO receipt email skips](ref_gxo_receipt_email_skips.md) — missing nightly emails; check Gmail before n8n
+- [GXO dispatch cut-offs](ref_gxo_dispatch_cutoffs.md) — 24h 12:00, 48h 19:00; hours-clock over-flags
+- [Aged Stock view](project_aged_stock.md) — /stock/aged month-end ageing from plates
+- [GXO ledger missing fields](ref_gxo_ledger_missing_fields.md) — no location; document_number isn't an order
+- [Stock pull tally](project_stock_pull_tally.md) — /adjustments/pulls; net per document
+- [GXO plate routes](ref_gxo_plate_routes.md) — plates keep number through COPACK
+- [GXO batch-code error rate](ref_gxo_batch_code_error_rate.md) — ~4% of lines; count distinct documents
+- [Batch integrity alerts](project_batch_integrity_alerts.md) — /trace alerts; qualify on rate not count
+- [Supabase CLI access](ref_supabase_cli_access.md) — use npx supabase; never db push
+- [Mis-key = same-delivery test](ref_batch_miskey_same_delivery_test.md) — judge by same delivery, not code shape
+- [Implausible item dims](ref_item_dims_implausible_cartons.md) — mm-as-cm cases; use dims_plausible()
+- [Priority POs model](project_priority_pos_model.md) — £/day, double-counts by design
+- [Complaint return lag](ref_complaint_return_lag.md) — returns median 11 days; absence isn't proof
+- [Catalogue brand is in vendor](ref_catalogue_brand_in_vendor.md) — brand is in vendor, not title
+- [Gorgias ticket photos](ref_gorgias_ticket_photos.md) — ATTACHMENTS; mime type often wrong
+- [Watch the source, not the worker](ref_watch_the_source_not_the_worker.md) — watchdog the sync cursor, not the 200
+- [GXO mispick weekly](project_gxo_mispick_weekly.md) — Monday email + VoC tab; Gorgias feed frozen 12 Oct
+- [DWOR PDF format](ref_dwor_pdf_format.md) — PDF-only since 20 Oct; now ingested (Outbound+Returns) via dworPdf.ts; Inbound/IC/Replen pending; backfill deferred
+- [EU Ops (Active Ants)](project_eu_ops_active_ants.md) — /eu area; 60-day order horizon
+- [Portal Shopify app scopes](ref_portal_shopify_app_scopes.md) — exact scopes; 60-day order cliff
+- [AppShell remounts on nav](ref_appshell_remounts_on_nav.md) — page state resets on nav; module-level caches
+- [shopify_orders keeps no history](ref_shopify_orders_no_history.md) — refilled from 60 days every 15 min
+- [Schema-drift manifest](ref_schema_drift_manifest.md) — patches must be appended to migration.sql
+- [AA cost workbook caveats](ref_eu_aa_cost_workbook.md) — Sept-only rate check; assumes 100% Germany
+- [SLA tab v5](project_sla_tab_v5.md) — ship day vs cut-off; daily Slack digest
+- [Lookup (ex ISF Search)](project_isf_search_profiles.md) — one-stop SKU / supplier / PO page at /isf-search; renamed "Lookup" 26 Oct 2026
+- [Owner notifications](project_owner_notifications.md) — bell routing; v1 built; patch pending; Ibrahim + Yasin see all
+- [Portal UI: consistency, not redesign](feedback_portal_ui_consistency_not_redesign.md) — no layout/nav changes; drift + smooth feel only
+- [Short-dated flag rule](ref_short_dated_flag_kinds.md) — Stock Anomalies short-dated = booked in with < 6 months life (Yasin, 23 Oct 2026); mis-keys labelled separately
+- [Next page exports](ref_next_page_exports.md) — page.tsx may only export the page; tsc misses it, Vercel build fails
+- [HALO batch suffix = output](ref_halo_batch_suffix_is_output.md) — trailing letter is relabelled output; never strip to match
+- [Shopify bulk raw runaway](ref_shopify_orders_bulk_raw_runaway.md) — 28 Oct sync stall; 23.9M raw rows; TRUNCATE + idempotent ingest
+- [Splits cache serves stale](ref_split_cache_serves_stale.md) — Splits must read snapshot; check live fn signature before replace
+- [Stock-pull extractor coverage gaps](ref_stock_pull_extractor_coverage_gaps.md) — misses non-"pull" subjects + attachment-based reqs; audit Gmail for completeness
+- [Feed geography / remote area](ref_feed_geography_remote_area.md) — no postcode in feeds; remote flag = H&I + NI; NDD there is 2-day
+- [Handover pickup = RM scan](ref_handover_pickup_is_rm_scan.md) — DATE_TIME_PICK_UP is RM first network scan, not GXO dock; can't attribute GXO vs RM
+- [Expiry write-offs × FEFO](project_expiry_writeoffs_fefo.md) — /stock/expiry-writeoffs; stock-file disappearances, not reason codes; ~17% FEFO breach
+- [GXO cancellations hide in declined](ref_gxo_cancellations_hide_in_declined.md) — cancelled orders also read request_declined; no cancel timestamp
+- [Portal repo in how2go org](ref_portal_repo_org_sso.md) — org repo since 5 Nov 2026; SSH key needs SSO auth
+- [Pipeline misses unsent lines](ref_pipeline_missing_unsent_lines.md) — never-pushed lines are invisible; use fulfillable_quantity
+- [Destination country source](ref_destination_country_source.md) — ShopifyQL shipping_country; order search ignores country filters
+- [Pipeline re-key ghost lines](ref_pipeline_rekey_ghost_lines.md) — 99.8% of "open" pipeline lines already shipped
+- [Shopify unfulfilledQuantity trap](ref_shopify_unfulfilled_quantity_trap.md) — 0 ≠ shipped; read fulfillment line items
+- [FEFO replen worklist](project_fefo_replen_worklist.md) — forward GXO replen list + Latest breaches alert tab; cap passed-over units per batch
+- [Shortage resolver](project_shortage_resolver.md) — Lookup Shortages tab; shadow adjudication pending
+- [GXO PO reference formats](ref_gxo_po_reference_formats.md) — po_lines refs need poKey; equality match silently finds nothing
+- [IC Requests](project_ic_requests.md) — daily 10am prioritised list to GXO Inventory Control
+- [Hidden send overrides](feedback_hidden_send_overrides.md) — immediate-send controls hide behind a five-tap arm
+- [Portal CI & traps skill](project_portal_ci_and_traps.md) — traps live in the repo; CI gates typecheck/lint/tests
+- [Cancellation requests](project_cancellation_requests.md) — /cancellations; dispatch requests retired 18 Nov 2026, don't rebuild
+- [Claude workspace owners & connectors](ref_claude_workspace_owner_connectors.md) — only workspace Owners can add a custom connector
+- [Portal MCP firewall (resolved)](ref_portal_mcp_vercel_firewall_ai_bots.md) — fixed 7 Dec; Hanif using it; pre-fix tokens need reconnect
+- [HealfOps double receipts from re-push](ref_healfops_double_receipt_repush.md) — re-push adds units again; flag HealfOps = 2x GXO file
+- [HealfOps cache staleness & UK split](ref_healfops_cache_staleness_and_uk_split.md) — fake shortages: stale Complete POs + UK0/EU0; GXO UK-=PO-
+- [External-review verify-then-fix](external-review-verify-then-fix.md) — treat static-review (Codex) findings as hypotheses; verify against running surface, tag unverified backlog items.
+- [Pipeline SLA OOS false flags](pipeline-sla-oos-false-flags.md) — SLA clock falls back to WMS first-seen because fulfillment_requested_at is 0% populated; fix = harvest "accepted" from Shopify order-timeline events.
+- [Ops assistant](project_ops_assistant.md) — memory lives in ~/ClaudeProjects/assistant (symlinked); commit+push after writing
