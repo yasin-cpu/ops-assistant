@@ -5,7 +5,7 @@ Format: `YYYY-MM-DD — item — evidence — owner`.
 
 ## Open
 
-- 2026-12-08 — LMNT-VP batches 217260111 / 218260111 (2,268 units on 218) share expiry 9 Sep 2027 and plates from the same receipt day (~26 Nov); possible mis-key, unverified — same-delivery test (PO/receipt) not yet run (wms_stock 16:13 UTC) — Yasin
+- 2026-12-08 — LMNT-VP batches 217260111 / 218260111 (2,268 units on 218) share expiry 9 Sep 2027 and plates from the same receipt day (~26 Nov); possible mis-key, unverified — timing test run 17:10 UTC: all 8 pallets first seen in r_receipts 26 Nov 18:53–27 Nov 02:59, 218 plates interleaved with 217 plates (same delivery window), but no PO/ledger receipt row found for ~7k units, so not provable; needs pallet label (BAY25 0505/0905) or LMNT packing list — Yasin
 - 2026-12-08 — Portal reply link (slack-reply) returns proxy 403 from the cloud routine; falling back to the Slack connector — Yasin/Claude
 - 2026-12-08 — CRITICAL: `wms-order-flow-watch` erroring "statement timeout" since 2026-12-07 13:30 UTC, never alerted (watchdog_incidents.alerted_at null); dead-order-processor detector likely blind — Yasin
 - 2026-12-08 — `inventory-daily-pfs` (Snowflake netted stock) stale, newest stock day 64.5h at 16:30 UTC; opened 12:00 UTC (watchdog_incidents) — Yasin
