@@ -111,3 +111,4 @@
 - [External-review verify-then-fix](external-review-verify-then-fix.md) — treat static-review (Codex) findings as hypotheses; verify against running surface, tag unverified backlog items.
 - [Pipeline SLA OOS false flags](pipeline-sla-oos-false-flags.md) — SLA clock falls back to WMS first-seen because fulfillment_requested_at is 0% populated; fix = harvest "accepted" from Shopify order-timeline events.
 - [Ops assistant](project_ops_assistant.md) — memory lives in ~/ClaudeProjects/assistant (symlinked); commit+push after writing
+- [Portal map](ref_portal_map.md) — 98 pages / 73 crons / 63 users; 30d page usage; CONTEXT.md stale
