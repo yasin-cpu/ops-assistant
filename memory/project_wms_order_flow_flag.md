@@ -202,3 +202,13 @@ positive, so treat 150 as provisional. Note feed cadence has drifted worse over 
 blindness.
 
 **25 Nov 2026 finding:** `wms_order_flow_state.last_alert_at` is stuck at 24 Aug 2026 although the check went red on 20, 21, 23 and 24 Nov (and was red again 25 Nov 10:45). last_alert_at only advances on a DELIVERED Slack alert, so `sendSystemAlert` has been failing silently for 3 months — the webhook is likely dead. Not yet fixed. **Correction (same day):** the WMS lag on 24 Nov was GXO-internal, NOT upstream. Shopify timeline events show the GXO Order Processor requested fulfilment ~0.7h after placement and PFS ACCEPTED minutes later; the order then took a median 5h more to appear in GXO's WMS file. So "orders not reaching WMS" alerts can be GXO's own PFS→WMS lag, and the /pipeline SLA clock (WMS first-seen) under-counts misses — see [[project-sla-tab-v5]].
+
+## False-positive mode: delayed report emails (Yasin, 8 Dec 2026)
+Since peak (Nov–Dec 2026) PFSweb's WebFOCUS report emails have been arriving late. The pipeline
+file keeps uploading on schedule, but its contents lag by hours. On 8 Dec the 17:17 UTC upload's
+newest order was #H-3197607 (placed 13:14 UTC), against Shopify's #H-3198145 (16:16 UTC), so the
+detector showed "524 orders haven't reached GXO's WMS". **Orders were actually reaching GXO.** The
+detector only reads the pipeline file, so it can't tell a dead order processor from a lagging
+report. Before treating the banner as an incident, check with Yasin or GXO whether report emails are
+delayed. The lasting fix is an independent signal, i.e. Shopify fulfilment-request "accepted"
+events (see [[pipeline-sla-oos-false-flags]]). [[ref-pfsweb-report-emails]]
