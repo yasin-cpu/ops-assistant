@@ -15,6 +15,7 @@ Format: `YYYY-MM-DD — item — evidence — owner`.
 - 2026-12-08 — Assistant build remaining: cloud routines (event wake-up via ASSISTANT_WAKE_URL/TOKEN, daily, weekly), Slack delivery to Yasin — Yasin/Claude
 
 - 2026-12-08 — Holds clears aren't recorded: `inventory_holds` is replaced per upload and `inventory_holds_first_seen` pruned to current rows; Yasin's "holds cleared this week" answered with net movement only (243→254→256→254, upload log). Proposed append-only `inventory_holds_cleared` diff log — awaiting Yasin's go-ahead — Yasin/coding session
+- 2026-12-08 — Yasin asked to retry "using stock files": `gxo_stock_snapshots` is SKU+batch, no lot_status, so holds not identifiable (17 fully-held batches vs 254 holds). Exact answer = Snowflake `STOCK_ON_HAND_WITH_LOT_EXPIRY_GXO_REPORT` LOT_STATUS_CODE diff day-over-day (latest RUN_ID/day); no Snowflake access from cloud routine — needs a coding session. Slack-reply link worked this time — Yasin/coding session
 
 ## Decisions
 
