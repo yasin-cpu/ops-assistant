@@ -5,6 +5,9 @@ Format: `YYYY-MM-DD — item — evidence — owner`.
 
 ## Open
 
+- 2026-12-08 — Unapplied Supabase patches found by the silent-error audit (live REST probes, 18:10 UTC). Each needs pasting into the SQL editor: `2026-12-07_ic_sheet_changes.sql` + `2026-12-07b_ic_sheet_snapshot.sql` (IC sheet sync froze 7 Dec 16:21 until code fallback aa94a1c; no IC request marked Done since 14:47 7 Dec), `2026-11-13a_complaint_cohort_rate.sql` (gorgias order_placed_date + complaint_order_dates_sync_state; complaint-order-dates cron failing every 20 min since ~13 Nov; VoC supplier-rollup cohort view 500s), `2026-10-26a_notification_teams.sql` (bell team routing degraded) — Yasin
+- 2026-12-08 — `po_cancellations` table doesn't exist and has no migration anywhere: the Open POs "cancel locally" action 500s, and Open POs + Management Overview never exclude cancelled POs (fetchAll swallows the error). Needs a decision: recreate the table or remove the feature — Yasin
+- 2026-12-08 — Follow-up: `fetchAll` in lib/anomalies/detectors.ts (and similar page-walkers) returns partial/empty results on query error by default; every anomaly card can read 0 when broken. Proposed: default to throw + render an error state on the card — Yasin/coding session
 - 2026-12-08 — Dashboard order-flow banner ("524 orders haven't reached GXO's WMS") is a known false positive: PFSweb WebFOCUS report emails have been delayed since peak, but orders are reaching GXO (Yasin, 18:00 UTC). Pipeline file 17:17 UTC newest order #H-3197607 placed 13:14 UTC. Don't flag it as an incident; flag only if Yasin says orders have actually stopped — Yasin/GXO
 - 2026-12-08 — LMNT-VP batches 217260111 / 218260111 (2,268 units on 218) share expiry 9 Sep 2027 and plates from the same receipt day (~26 Nov); possible mis-key, unverified — timing test run 17:10 UTC: all 8 pallets first seen in r_receipts 26 Nov 18:53–27 Nov 02:59, 218 plates interleaved with 217 plates (same delivery window), but no PO/ledger receipt row found for ~7k units, so not provable; needs pallet label (BAY25 0505/0905) or LMNT packing list — Yasin
 - 2026-12-08 — Portal reply link (slack-reply) fails from the cloud routine (proxy 403, then 502 at 17:16 UTC); falling back to the Slack connector — Yasin/Claude. Update 2026-12-08 ~17:28 UTC: link worked (ok:true), so intermittent
@@ -27,4 +30,7 @@ Format: `YYYY-MM-DD — item — evidence — owner`.
 
 ## Closed
 
+- 2026-12-08 — Stuck-holds card always read 0 (selected non-existent inventory_holds.created_at) — fixed portal 630d568
+- 2026-12-08 — Schema-check never reported missing tables (supabase-js HEAD on a missing table = 204, no error) — fixed portal aa94a1c; trap A12 added
+- 2026-12-08 — Mass Balance "outbound missing batch" drill always errored (shipment_lots.desc1) — fixed portal aa94a1c
 - 2026-12-08 — Portal MCP blocked by Vercel AI-bot firewall — fixed; Hanif's token from 7 Dec 16:29 last used 8 Dec 15:48
