@@ -14,6 +14,8 @@ Format: `YYYY-MM-DD — item — evidence — owner`.
 - 2026-12-08 — Findings ledger shipped (portal dbf5aca, cron every 30 min) but patch `supabase/patches/2026-12-08a_assistant_findings.sql` must be pasted into the Supabase SQL editor; until then the watchdog will flag 'Assistant findings ledger' stale — Yasin
 - 2026-12-08 — Assistant build remaining: cloud routines (event wake-up via ASSISTANT_WAKE_URL/TOKEN, daily, weekly), Slack delivery to Yasin — Yasin/Claude
 
+- 2026-12-08 — Holds clears aren't recorded: `inventory_holds` is replaced per upload and `inventory_holds_first_seen` pruned to current rows; Yasin's "holds cleared this week" answered with net movement only (243→254→256→254, upload log). Proposed append-only `inventory_holds_cleared` diff log — awaiting Yasin's go-ahead — Yasin/coding session
+
 ## Decisions
 
 - 2026-12-08 — Build a persistent assistant on existing knowledge (CONTEXT.md, memory, followups, traps, git, portal MCP) rather than ea-setup's blank-slate interview — Yasin wants it up to speed from day one
