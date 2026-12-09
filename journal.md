@@ -5,12 +5,13 @@ Format: `YYYY-MM-DD — item — evidence — owner`.
 
 ## Open
 
+- 2026-12-09 — Vercel production `SLACK_ORDER_FLOW_WEBHOOK_URL` is set but EMPTY (deduced: only the order_flow channel logs "no webhook", and with `??` an unset var would have fallen through to the alerts webhook, which works). Code now falls back (portal 9add049), so order-flow alerts go to the general alerts channel until Yasin either sets the var to the "Order Processor Health" webhook or deletes it. With the PFSweb delay, expect "STILL STALLED" reminders there every 15 min while the detector reads <84% — Yasin
+
 - 2026-12-08 — Dashboard order-flow banner ("524 orders haven't reached GXO's WMS") is a known false positive: PFSweb WebFOCUS report emails have been delayed since peak, but orders are reaching GXO (Yasin, 18:00 UTC). Pipeline file 17:17 UTC newest order #H-3197607 placed 13:14 UTC. Don't flag it as an incident; flag only if Yasin says orders have actually stopped — Yasin/GXO
 - 2026-12-08 — LMNT-VP batches 217260111 / 218260111 (2,268 units on 218) share expiry 9 Sep 2027 and plates from the same receipt day (~26 Nov); possible mis-key, unverified — timing test run 17:10 UTC: all 8 pallets first seen in r_receipts 26 Nov 18:53–27 Nov 02:59, 218 plates interleaved with 217 plates (same delivery window), but no PO/ledger receipt row found for ~7k units, so not provable; needs pallet label (BAY25 0505/0905) or LMNT packing list — Yasin
 - 2026-12-08 — Portal reply link (slack-reply) fails from the cloud routine (proxy 403, then 502 at 17:16 UTC); falling back to the Slack connector — Yasin/Claude. Update 2026-12-08 ~17:28 UTC: link worked (ok:true), so intermittent
 - 2026-12-08 — Yasin asked for short-dated snacks for head-office brand day; answered in thread (gxo_stock_snapshots 8 Dec + sku_velocity 28d). Top picks: RX-MPVP-S-B 66 units expiring 10 Dec (needs a GXO pull this week if wanted), RX-CC-1B 217, LOCL-CCC-1GWP 360, COS-RASP-20 ~96 surplus. Awaiting his choice; any GXO pull request is a draft for his approval — Yasin
 - 2026-12-09 — Update 07:55 UTC: wms-order-flow-watch marked overdue by ledger (event #7, 8 Dec 17:07), still open ~42h; inventory-daily-pfs now 79.5h stale; short_dated backlog 107 (was 111). Flagged to Yasin in Slack 9 Dec.
-- 2026-12-08 — CRITICAL: `wms-order-flow-watch` erroring "statement timeout" since 2026-12-07 13:30 UTC, never alerted (watchdog_incidents.alerted_at null); dead-order-processor detector likely blind — Yasin
 - 2026-12-08 — `inventory-daily-pfs` (Snowflake netted stock) stale, newest stock day 64.5h at 16:30 UTC; opened 12:00 UTC (watchdog_incidents) — Yasin
 - 2026-12-08 — Bell backlog >7 days: short_dated 111, inventory_holds 61, inbound_issues 49 (assistant_findings notifications:*) — Yasin
 - 2026-12-08 — Findings ledger shipped (portal dbf5aca, cron every 30 min) but patch `supabase/patches/2026-12-08a_assistant_findings.sql` must be pasted into the Supabase SQL editor; until then the watchdog will flag 'Assistant findings ledger' stale — Yasin
@@ -29,6 +30,8 @@ Format: `YYYY-MM-DD — item — evidence — owner`.
 - 2026-12-08 — Private repo for assistant + memory — memory holds notes on colleagues and suppliers that shouldn't sit in the shared portal repo
 
 ## Closed
+
+- 2026-12-09 — "wms-order-flow-watch timeout" wasn't a live fault: one statement timeout 7 Dec 13:30; the cron recovered next run (96 checks/day since, last_error null). The watchdog incident stayed open because its alerts for channel order_flow were dropped ("no webhook", Vercel logs every 30 min), and recovery only resolves once the message delivers. Same logs: the detector's own "Orders are NOT reaching GXO WMS" (9 Dec 11:30) and "STILL STALLED" alerts were dropped too. Also IC sheet alerts rejected 400 invalid_blocks 4x on 9 Dec; sendSystemAlert now caps text at 3,000 chars and makes relative links absolute. Portal 9add049.
 
 - 2026-12-09 — Holds-cleared log (Yasin approved): table `inventory_holds_cleared` patch 2026-12-09a applied via CLI; portal 039f95b records each (sku, hold_type, lot_sn) leaving the GXO holds file with first_seen_at, last qty/location/batch and moved_to_hold_type. Deployed READY. First rows appear at the next holds upload; not yet verified with real data.
 - 2026-12-09 — Silent query errors sweep (Yasin approved): portal 9a00911. 17 paged reads now throw instead of returning partial data; anomaly detectors throw by default, 11 unchecked reads check .error, the FEFO rpc no longer returns [] on failure. Each failed section shows "Couldn't load — not an all-clear" plus a banner on Stock Anomalies. Deploy was building at time of writing. Expect some cards to show a real error that used to read 0.
