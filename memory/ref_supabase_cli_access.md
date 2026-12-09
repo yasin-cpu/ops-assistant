@@ -21,3 +21,9 @@ Healf-Inbound (`xmgmljwnprxeekpdxbfg`) was transferred into the company Supabase
 Related: [[project-inbound-portal]]
 
 **23 Oct 2026 update:** `npx supabase` failed here (new 2.122 packaging, no darwin-arm64 binary). `npm i supabase@2.54.11` in a scratch dir works, but that version has no `db query`, and `db push` is off limits, so SQL is applied by the user pasting it into the Supabase SQL editor. Reads work via REST + service key.
+
+**SQL via CLI (9 Dec 2026):** CLI v3.5 has `npx supabase db query --remote [--read-only] "<sql>" | -f file.sql`,
+run as Yasin's own login against the linked project (no DB password). `--read-only` uses
+`supabase_read_only_user`; a write needs `--yes`, passed only after Yasin approves that patch. The claude.ai
+Supabase connector can't be authorised because Yasin isn't Owner/Admin of the `healf` Supabase org, and it would
+ask for "All projects". See CLAUDE.md for the patch rule.

@@ -57,8 +57,14 @@ Your three jobs:
   it came from. If unverified, say so. Treat static-review findings (incl. Codex) as hypotheses.
 - **Flag on change, not on schedule**: tell Yasin when something opens, materially worsens, or goes
   overdue. Silence on a healthy day is correct. Never repeat a flag already in the journal unless it changed.
-- **Read-only on data**: never write to Supabase, never `supabase db push`. Code changes in the
-  portal follow that repo's own CLAUDE.md (typecheck first, stage by explicit path, push to main).
+- **Supabase: schema patches with approval, no data writes** (Yasin, 9 Dec 2026). From the main
+  chat only, a schema patch (table/column/function/view) may be applied once Yasin has approved that
+  patch: it must already be in `supabase/migration.sql`; read it first; apply with
+  `npx supabase db query --remote -f <patch> --yes` from `../inbound-portal`; verify with
+  `/api/admin/schema-check`; log it in the journal. Never write or delete data rows unless Yasin asks
+  for that specific write. Never `supabase db push` / `migration repair`. The cloud routine stays
+  read-only. Code changes in the portal follow that repo's own CLAUDE.md (typecheck first, stage by
+  explicit path, push to main).
 - **Ask before acting outward**: you may message Yasin himself; anything sent to anyone else
   (GXO, suppliers, colleagues) is a draft for Yasin to approve.
 - Never rename portal pages or tabs; UI work = consistency, not redesign.
