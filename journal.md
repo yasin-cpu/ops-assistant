@@ -5,7 +5,6 @@ Format: `YYYY-MM-DD — item — evidence — owner`.
 
 ## Open
 
-- 2026-12-08 — `po_cancellations` table doesn't exist and has no migration anywhere: the Open POs "cancel locally" action 500s, and Open POs + Management Overview never exclude cancelled POs (fetchAll swallows the error). Needs a decision: recreate the table or remove the feature — Yasin
 - 2026-12-08 — Follow-up: `fetchAll` in lib/anomalies/detectors.ts (and similar page-walkers) returns partial/empty results on query error by default; every anomaly card can read 0 when broken. Proposed: default to throw + render an error state on the card — Yasin/coding session
 - 2026-12-08 — Dashboard order-flow banner ("524 orders haven't reached GXO's WMS") is a known false positive: PFSweb WebFOCUS report emails have been delayed since peak, but orders are reaching GXO (Yasin, 18:00 UTC). Pipeline file 17:17 UTC newest order #H-3197607 placed 13:14 UTC. Don't flag it as an incident; flag only if Yasin says orders have actually stopped — Yasin/GXO
 - 2026-12-08 — LMNT-VP batches 217260111 / 218260111 (2,268 units on 218) share expiry 9 Sep 2027 and plates from the same receipt day (~26 Nov); possible mis-key, unverified — timing test run 17:10 UTC: all 8 pallets first seen in r_receipts 26 Nov 18:53–27 Nov 02:59, 218 plates interleaved with 217 plates (same delivery window), but no PO/ledger receipt row found for ~7k units, so not provable; needs pallet label (BAY25 0505/0905) or LMNT packing list — Yasin
@@ -32,6 +31,8 @@ Format: `YYYY-MM-DD — item — evidence — owner`.
 - 2026-12-08 — Private repo for assistant + memory — memory holds notes on colleagues and suppliers that shouldn't sit in the shared portal repo
 
 ## Closed
+
+- 2026-12-09 — po_cancellations: Yasin chose to remove local soft-cancel and use HealfOps (completion_status=Cancelled). Portal 5c0845b: route deleted; /pos and Management Overview PO ageing now match GXO <SUP>-UK-<rest> → PO-<rest> exactly (13 open GXO refs cancelled). The PO-ageing tile had been null because fetchAll threw on the missing table. Deploy was building at time of writing.
 
 - 2026-12-09 — B2B fulfilment cost answered from Shopify b2b-* tags: 202 GXO-dispatched orders, £2,272 (£11.25/order, allocated P&L cost, not a tariff); b2b-COGS 175 orders £1,939, 42% went RM. Detail in notes/b2b-fulfilment-cost.md (uncommitted: lists order numbers).
 
