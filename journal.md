@@ -23,6 +23,8 @@ Format: `YYYY-MM-DD — item — evidence — owner`.
 
 ## Decisions
 
+- 2026-12-09 — B2B fulfilment cost: Yasin chose not to raise the 27 "B2B shipping" orders that went Royal Mail with GXO for now.
+
 - 2026-12-09 — The assistant may apply schema patches (already in migration.sql) via the Supabase CLI once Yasin approves each one. No data writes and no db push (Yasin). Reason: the connector OAuth needs an org Owner/Admin; the CLI runs as his own login.
 
 - 2026-12-08 — Build a persistent assistant on existing knowledge (CONTEXT.md, memory, followups, traps, git, portal MCP) rather than ea-setup's blank-slate interview — Yasin wants it up to speed from day one
@@ -30,6 +32,8 @@ Format: `YYYY-MM-DD — item — evidence — owner`.
 - 2026-12-08 — Private repo for assistant + memory — memory holds notes on colleagues and suppliers that shouldn't sit in the shared portal repo
 
 ## Closed
+
+- 2026-12-09 — B2B fulfilment cost answered from Shopify b2b-* tags: 202 GXO-dispatched orders, £2,272 (£11.25/order, allocated P&L cost, not a tariff); b2b-COGS 175 orders £1,939, 42% went RM. Detail in notes/b2b-fulfilment-cost.md (uncommitted: lists order numbers).
 
 - 2026-12-09 — The four unapplied Supabase patches are applied, by me via `npx supabase db query --remote -f … --yes`, on Yasin's go-ahead: notification_teams (2 members; relab_lost_revenue + copack_aged → Relabelling team), complaint_cohort_rate (search_path hardening added first, portal 9d72e52, because CREATE OR REPLACE would have dropped it on sold_quality_report_cohort), ic_sheet_changes, ic_sheet_snapshot. Verified: PostgREST 200 on every new table/column + rpc complaint_lag_profile; runSchemaCheck against live returned drift=false, 254 tables, 10:00 UTC. To watch: complaint-order-dates cron should stop failing; IC sheet sync seeds on its next run, and sheet_seen_at will be null until then.
 
