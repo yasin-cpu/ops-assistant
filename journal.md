@@ -5,7 +5,6 @@ Format: `YYYY-MM-DD — item — evidence — owner`.
 
 ## Open
 
-- 2026-12-08 — Unapplied Supabase patches found by the silent-error audit (live REST probes, 18:10 UTC). Each needs pasting into the SQL editor: `2026-12-07_ic_sheet_changes.sql` + `2026-12-07b_ic_sheet_snapshot.sql` (IC sheet sync froze 7 Dec 16:21 until code fallback aa94a1c; no IC request marked Done since 14:47 7 Dec), `2026-11-13a_complaint_cohort_rate.sql` (gorgias order_placed_date + complaint_order_dates_sync_state; complaint-order-dates cron failing every 20 min since ~13 Nov; VoC supplier-rollup cohort view 500s), `2026-10-26a_notification_teams.sql` (bell team routing degraded) — Yasin
 - 2026-12-08 — `po_cancellations` table doesn't exist and has no migration anywhere: the Open POs "cancel locally" action 500s, and Open POs + Management Overview never exclude cancelled POs (fetchAll swallows the error). Needs a decision: recreate the table or remove the feature — Yasin
 - 2026-12-08 — Follow-up: `fetchAll` in lib/anomalies/detectors.ts (and similar page-walkers) returns partial/empty results on query error by default; every anomaly card can read 0 when broken. Proposed: default to throw + render an error state on the card — Yasin/coding session
 - 2026-12-08 — Dashboard order-flow banner ("524 orders haven't reached GXO's WMS") is a known false positive: PFSweb WebFOCUS report emails have been delayed since peak, but orders are reaching GXO (Yasin, 18:00 UTC). Pipeline file 17:17 UTC newest order #H-3197607 placed 13:14 UTC. Don't flag it as an incident; flag only if Yasin says orders have actually stopped — Yasin/GXO
@@ -24,11 +23,15 @@ Format: `YYYY-MM-DD — item — evidence — owner`.
 
 ## Decisions
 
+- 2026-12-09 — The assistant may apply schema patches (already in migration.sql) via the Supabase CLI once Yasin approves each one. No data writes and no db push (Yasin). Reason: the connector OAuth needs an org Owner/Admin; the CLI runs as his own login.
+
 - 2026-12-08 — Build a persistent assistant on existing knowledge (CONTEXT.md, memory, followups, traps, git, portal MCP) rather than ea-setup's blank-slate interview — Yasin wants it up to speed from day one
 - 2026-12-08 — Alerts fire on change (open / worsen / overdue), not as a daily digest; daily brief is silent when nothing changed — avoids alert fatigue (Codex's recommendation, agreed)
 - 2026-12-08 — Private repo for assistant + memory — memory holds notes on colleagues and suppliers that shouldn't sit in the shared portal repo
 
 ## Closed
+
+- 2026-12-09 — The four unapplied Supabase patches are applied, by me via `npx supabase db query --remote -f … --yes`, on Yasin's go-ahead: notification_teams (2 members; relab_lost_revenue + copack_aged → Relabelling team), complaint_cohort_rate (search_path hardening added first, portal 9d72e52, because CREATE OR REPLACE would have dropped it on sold_quality_report_cohort), ic_sheet_changes, ic_sheet_snapshot. Verified: PostgREST 200 on every new table/column + rpc complaint_lag_profile; runSchemaCheck against live returned drift=false, 254 tables, 10:00 UTC. To watch: complaint-order-dates cron should stop failing; IC sheet sync seeds on its next run, and sheet_seen_at will be null until then.
 
 - 2026-12-09 — 'Assistant findings ledger' stale flag resolved 8 Dec 17:07 UTC (assistant_finding_events #8); patch applied
 - 2026-12-08 — Stuck-holds card always read 0 (selected non-existent inventory_holds.created_at) — fixed portal 630d568
