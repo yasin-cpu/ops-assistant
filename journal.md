@@ -31,6 +31,7 @@ Format: `YYYY-MM-DD — item — evidence — owner`.
 
 ## Closed
 
+- 2026-12-10 — Ledger events #9/#10: `inventory-daily-pfs` resolved 9 Dec 09:07 UTC and `wms-order-flow-watch` resolved 9 Dec 14:07 UTC (assistant_finding_events). Both open items below superseded. 10 Dec 07:55 run: only the 3 bell-backlog findings remain open, all easing (inventory_holds 61, short_dated 97 (was 111), inbound_issues 50); no new/worse, nothing posted.
 - 2026-12-09 — "wms-order-flow-watch timeout" wasn't a live fault: one statement timeout 7 Dec 13:30; the cron recovered next run (96 checks/day since, last_error null). The watchdog incident stayed open because its alerts for channel order_flow were dropped ("no webhook", Vercel logs every 30 min), and recovery only resolves once the message delivers. Same logs: the detector's own "Orders are NOT reaching GXO WMS" (9 Dec 11:30) and "STILL STALLED" alerts were dropped too. Also IC sheet alerts rejected 400 invalid_blocks 4x on 9 Dec; sendSystemAlert now caps text at 3,000 chars and makes relative links absolute. Portal 9add049.
 
 - 2026-12-09 — Holds-cleared log (Yasin approved): table `inventory_holds_cleared` patch 2026-12-09a applied via CLI; portal 039f95b records each (sku, hold_type, lot_sn) leaving the GXO holds file with first_seen_at, last qty/location/batch and moved_to_hold_type. Deployed READY. First rows appear at the next holds upload; not yet verified with real data.
