@@ -19,6 +19,8 @@ Format: `YYYY-MM-DD — item — evidence — owner`.
 
 - 2026-12-08 — Yasin asked to retry "using stock files": `gxo_stock_snapshots` is SKU+batch, no lot_status, so holds not identifiable (17 fully-held batches vs 254 holds). Exact answer = Snowflake `STOCK_ON_HAND_WITH_LOT_EXPIRY_GXO_REPORT` LOT_STATUS_CODE diff day-over-day (latest RUN_ID/day); no Snowflake access from cloud routine — needs a coding session. Re-checked 17:34 UTC: snapshots also count held stock as available (APEN-BO-180 batch 0725: 20 held in inventory_holds, snapshot 20 on hand / 20 available, 5–8 Dec), so a snapshot diff can't see holds at all. Slack-reply link worked this time — Yasin/coding session
 
+- 2026-12-11 — 07:55 UTC run: no new ledger events since #10; only the 3 bell-backlog findings open (inventory_holds 61, short_dated 112 (was 97 on 10 Dec), inbound_issues 52 (was 50)); drift is rolling-window noise, nothing posted.
+
 ## Decisions
 
 - 2026-12-09 — B2B fulfilment cost: Yasin chose not to raise the 27 "B2B shipping" orders that went Royal Mail with GXO for now.
