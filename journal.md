@@ -21,6 +21,8 @@ Format: `YYYY-MM-DD — item — evidence — owner`.
 
 - 2026-12-11 — 07:55 UTC run: no new ledger events since #10; only the 3 bell-backlog findings open (inventory_holds 61, short_dated 112 (was 97 on 10 Dec), inbound_issues 52 (was 50)); drift is rolling-window noise, nothing posted.
 
+- 2026-12-12 — 07:55 UTC run: no ledger events since #10; same 3 bell-backlog findings open (inventory_holds 61, short_dated 99 (was 112), inbound_issues 49 (was 52)); easing, nothing posted.
+
 ## Decisions
 
 - 2026-12-09 — B2B fulfilment cost: Yasin chose not to raise the 27 "B2B shipping" orders that went Royal Mail with GXO for now.
