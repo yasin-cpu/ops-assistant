@@ -24,6 +24,7 @@ Format: `YYYY-MM-DD — item — evidence — owner`.
 - 2026-12-12 — 07:55 UTC run: no ledger events since #10; same 3 bell-backlog findings open (inventory_holds 61, short_dated 99 (was 112), inbound_issues 49 (was 52)); easing, nothing posted.
 
 - 2026-12-13 — 07:55 UTC run: no ledger events since #10; same 3 bell-backlog findings, counts unchanged (inventory_holds 61, short_dated 99, inbound_issues 49); nothing posted.
+- 2026-12-14 — 07:55 UTC Monday run: no ledger events since #10; same 3 bell-backlog findings (inventory_holds 61, short_dated 102 (was 99), inbound_issues 49). Cloud run can't read the portal repo, so code/traps/followups/cron/advisory checks skipped (said so in Slack). Posted weekly note with 1 proposal: clear/route or re-threshold the bell backlogs.
 
 ## Decisions
 
