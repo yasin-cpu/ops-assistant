@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: project
   originSessionId: 1f4df81d-f3ca-493b-8372-27908862ceab
-  modified: 2026-11-25T12:09:14.379Z
+  modified: 2026-12-18T12:41:36.415Z
 ---
 
 **EU Ops (Active Ants)** — third area of inbound-portal at `/eu`, alongside
@@ -81,6 +81,54 @@ exceptions, monthly cost variance).
   key-pair auth (SNOWFLAKE_JWT), host `astunbh-ln60614.snowflakecomputing.com`.
   Unencrypted key pair generated 25 Nov 2026 at `~/.keys/activeants/` (private
   `.p8` never leaves; goes into Vercel env when the sync is built). Public key +
-  fingerprint sent to Roeland Lengers (AA) 25 Nov 2026; awaiting account
-  creation + role/warehouse/database/schema names. Docs:
+  fingerprint first sent 25 Nov 2026 but BOUNCED (typo `tsupport@`); resent to
+  itsupport@activeants.com 15 Dec. **Live since 15 Dec 2026** (Roland Schoofs,
+  AA IT): fingerprint matches, role `CLIENT`, warehouse `WH_EXTERN_PRD`, all
+  views in schema `IA_EXTERN`, row-filtered to client 1764. Database name not
+  given; discover with SHOW. "MAYA" (Harry's word) = AA's platform.
+  **Tested 18 Dec 2026:** auth works (account `astunbh-ln60614`, Azure West
+  Europe), but SELECT grants exist only on **DWH_DEV**.IA_EXTERN (19 views);
+  DWH_PRD/ACC/TST.IA_EXTERN show 0 views. Our client-scoped views are all
+  empty; `PurchaseOrderItem` (2.16M) and `PurchaseOrderItemReceiveItem`
+  (3.48M) return rows, likely unfiltered other-client data — don't use them,
+  flagged to AA. Full grant list (36) confirms SELECT only on DEV views; FUTURE
+  grants exist on all 4 DBs' IA_EXTERN views, so PRD views likely predate the
+  future grant and need a one-off `GRANT SELECT ON ALL VIEWS`. PO item views
+  have no client column and their parent `PurchaseOrder` returns 0, so the
+  rows can't be ours. Probe scripts were in session scratchpad.
+  **18 Dec 2026 (Roland):** DWH_DEV IS the correct database for now; PRD
+  grants come when AA activate DWH_PRD. He fixed the row filter same day: now
+  Order 16,663 / Shipment 17,481 / OrderItem 23,947 / StockMutation 46,850 /
+  ShipmentStatusUpdate 87,342 / Stock 2,524 / Inbound 280 / ReturnItem 438,
+  Product 20,217 (1 ClientId). **Full history from 23 Apr 2026 to minutes
+  ago — no 60-day horizon**, so this can replace/validate the Shopify-based
+  /eu reads. PO item views still unfiltered (PurchaseOrder=2, items=2.16M);
+  Roland "will check".
+  **AA vs /eu reconcile, 18 Dec 2026:** AA Shipment (16,304 orders) vs
+  `eu_fulfilled_lines` (14,337): 14,327 match, ship date same day for 94%,
+  country agrees except ES↔IC (Canaries). Pre-Aug gap = known horizon decay.
+  Since Sep, 776 #H orders AA shipped are missing from /eu (~5%, rising: 47
+  Sep → 353 Dec, 259 to Romania). Shopify sample of 100: 68 have **no EU/DE
+  tag** (AA_SCOPE in lib/eu/constants.ts requires `tag:EU OR tag:DE`), 3
+  refunded, 18 should have been captured (unexplained, often AA_PFS_split), 11
+  not visible in Shopify. #G- orders (810, Jun–Aug) are a separate prefix.
+  Join AA on ExternalOrderNumber ("#H-3168485") by digits.
+  **Fixed 18 Dec 2026 (f9d69a6):** AA_SCOPE dropped the EU/DE tag filter;
+  scope is now AA location + not refunded + not test (+439 shipped orders
+  since 1 Nov). Register backfills from the next 06:10 cron within the 58-day
+  window. The 18 "should be captured" orders are still unexplained. Docs:
   developer.activeants.com/docs/datawarehouse/serviceaccounts.
+  **Mirror live 18 Dec 2026 (cbdecce):** `/api/cron/eu-aa-sync` hourly at :20
+  copies 12 views into `aa_*` (patch 2026-12-18a), all backfilled with counts
+  matching AA's distinct ids. **Needs `AA_SF_PRIVATE_KEY` in Vercel** (contents
+  of ~/.keys/activeants/AA-Snowflake-rsa_key.p8), which Yasin adds himself. Until
+  it's there the cron fails and watchdog `aa-dwh-sync` flags it. Wired into /eu:
+  SLA/OTIF use AA shipping_date and created_on (= release for held orders,
+  checked on #H-2935035) with Shopify as fallback; Overview has an AA section
+  (reconcile/returns/short-dated lots via `eu_aa_panels()`, 18c); Open orders
+  has an "At Active Ants" column; Warehouse OTIF has weekly AA history (real
+  hours). `eu_backfill_fulfilled_from_aa()` (18b) put 1,957 orders / 3,011
+  lines into eu_fulfilled_lines as source 'aa-dwh' and runs on every sync;
+  carrier on those rows is AA's method name ("GERMANY DHL"). Clock trap:
+  everything is Amsterdam wall clock except Order.ModifiedOn (UTC), so Order is a
+  full snapshot read. InboundItem repeats 239 rows verbatim; deduped per id.

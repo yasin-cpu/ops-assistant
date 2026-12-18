@@ -72,7 +72,7 @@
 - [Watch the source, not the worker](ref_watch_the_source_not_the_worker.md) — watchdog the sync cursor, not the 200
 - [GXO mispick weekly](project_gxo_mispick_weekly.md) — Monday email + VoC tab; Gorgias feed frozen 12 Oct
 - [DWOR PDF format](ref_dwor_pdf_format.md) — PDF-only since 20 Oct; now ingested (Outbound+Returns) via dworPdf.ts; Inbound/IC/Replen pending; backfill deferred
-- [EU Ops (Active Ants)](project_eu_ops_active_ants.md) — /eu area; 60-day order horizon
+- [EU Ops (Active Ants)](project_eu_ops_active_ants.md) — /eu area; AA DWH mirror live 18 Dec (aa_*), needs AA_SF_PRIVATE_KEY in Vercel
 - [Portal Shopify app scopes](ref_portal_shopify_app_scopes.md) — exact scopes; 60-day order cliff
 - [AppShell remounts on nav](ref_appshell_remounts_on_nav.md) — page state resets on nav; module-level caches
 - [shopify_orders keeps no history](ref_shopify_orders_no_history.md) — refilled from 60 days every 15 min
