@@ -28,6 +28,7 @@ Format: `YYYY-MM-DD — item — evidence — owner`.
 - 2026-12-15 — 07:55 UTC run: no ledger events since #10; same 3 bell-backlog findings (inventory_holds 61, short_dated 113 (was 102), inbound_issues 57 (was 49)); slow upward drift, no new/worse event, nothing posted.
 - 2026-12-16 — 07:55 UTC run: ledger events #11–13 (15 Dec 17:07 UTC) marked the 3 bell-backlog findings overdue (168h). Counts: inventory_holds 61, short_dated 121 (was 113), inbound_issues 54 (was 57). Posted one Slack note (overdue = change); repeat only if worsens/new.
 - 2026-12-17 — 07:55 UTC run: no ledger events since #13; same 3 bell-backlog findings, counts unchanged (inventory_holds 61, short_dated 121, inbound_issues 54); no open watchdog_incidents. Note: findings last_seen_at reads 16 Dec 09:37 UTC (~22h old) though watchdog is healthy at 07:30 — probably only updates on change; unverified. Nothing posted.
+- 2026-12-18 — 07:55 UTC run: no ledger events since #13; same 3 bell-backlog findings, counts unchanged (inventory_holds 61, short_dated 121, inbound_issues 54); no open watchdog_incidents. findings last_seen_at still 16 Dec 09:37 UTC (~46h) while watchdog shows no incident — still unverified whether it only updates on change; worth a check in a coding session. Nothing posted.
 
 ## Decisions
 
