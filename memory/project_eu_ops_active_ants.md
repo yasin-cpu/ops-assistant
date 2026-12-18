@@ -132,3 +132,5 @@ exceptions, monthly cost variance).
   carrier on those rows is AA's method name ("GERMANY DHL"). Clock trap:
   everything is Amsterdam wall clock except Order.ModifiedOn (UTC), so Order is a
   full snapshot read. InboundItem repeats 239 rows verbatim; deduped per id.
+
+**18 Dec 2026 (21de4ef):** SKU Cost no longer blends: drivers come from aa_* (lib/eu/skuAllocateAa.ts). Storage = location-weeks × per-location-type rate (AS1 0.32, AS2 0.16, AS4 0.08, AS8 0.05, pallet 2.45, DG 0.86, shelf 0.58/0.16, DLA 3.31 €/wk) via eu_aa_storage_by_sku; packaging SKUs' storage goes to per-shipment. Carrier = invoice €/parcel per exact shipping method. Register fallback only for months with no AA shipments. New /eu/warehouse-data (insights + aa_* explorer). Known tie gaps Oct: fragile 1.71, XL 0.33, storage 0.78 (billing weeks ≠ calendar month).
