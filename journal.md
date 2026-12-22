@@ -32,6 +32,7 @@ Format: `YYYY-MM-DD — item — evidence — owner`.
 - 2026-12-19 — 07:55 UTC run: no ledger events since #13; same 3 bell-backlog findings, counts unchanged (inventory_holds 61, short_dated 121, inbound_issues 54); no open watchdog_incidents. findings last_seen_at still 16 Dec 09:37 UTC (~70h). Nothing posted.
 - 2026-12-20 — 07:55 UTC run: no ledger events since #13; same 3 bell-backlog findings, counts unchanged (inventory_holds 61, short_dated 121, inbound_issues 54); watchdog_incidents newest rows all healthy (07:30 UTC). findings last_seen_at still 16 Dec 09:37 UTC (~94h). Nothing posted.
 - 2026-12-21 — 07:55 UTC Monday run: NEW `trace-feed-inbound` stale 56.5h (watchdog_incidents, opened 21 Dec 01:30 UTC, alerted, unresolved at 07:30); cause unverified (check GXO receipt emails / n8n) — Yasin. Same 3 bell-backlog findings, counts unchanged (61/121/54); no new ledger events since #13. Posted brief + weekly note (code checks skipped, no repo access) + 1 proposal (clear/re-threshold bell backlogs).
+- 2026-12-22 — 07:55 UTC run: `trace-feed-inbound` resolved 21 Dec 23:30 UTC (watchdog_incidents, healthy, last refresh 8.5h) — closes the 21 Dec flag. `wms-order-flow-watch` blipped 21 Dec 15:30–16:00 UTC (alerted, self-resolved). No watchdog incident open; no ledger events since #13; same 3 bell-backlog findings, counts unchanged (61/121/54). Nothing posted.
 
 ## Decisions
 
