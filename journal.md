@@ -34,6 +34,7 @@ Format: `YYYY-MM-DD — item — evidence — owner`.
 - 2026-12-21 — 07:55 UTC Monday run: NEW `trace-feed-inbound` stale 56.5h (watchdog_incidents, opened 21 Dec 01:30 UTC, alerted, unresolved at 07:30); cause unverified (check GXO receipt emails / n8n) — Yasin. Same 3 bell-backlog findings, counts unchanged (61/121/54); no new ledger events since #13. Posted brief + weekly note (code checks skipped, no repo access) + 1 proposal (clear/re-threshold bell backlogs).
 - 2026-12-22 — 07:55 UTC run: `trace-feed-inbound` resolved 21 Dec 23:30 UTC (watchdog_incidents, healthy, last refresh 8.5h) — closes the 21 Dec flag. `wms-order-flow-watch` blipped 21 Dec 15:30–16:00 UTC (alerted, self-resolved). No watchdog incident open; no ledger events since #13; same 3 bell-backlog findings, counts unchanged (61/121/54). Nothing posted.
 - 2026-12-23 — 07:55 UTC run: no ledger events since #13; same 3 bell-backlog findings, counts unchanged (61/121/54); no non-healthy watchdog_incidents. Nothing posted.
+- 2026-12-24 — 07:55 UTC run: NEW Active Ants watchdog incidents (watchdog_incidents): `aa-invoice-sheet` error "GOOGLE_SERVICE_ACCOUNT_JSON is not set" (opened 23 Dec 10:30, alerted 24 Dec 07:00); `aa-dwh-upstream` stale "never" and `aa-invoice-sheet-upstream` stale "never" (both opened 24 Dec 07:00; aa-dwh-sync itself healthy). Likely missing Vercel env vars (GOOGLE_SERVICE_ACCOUNT_JSON; AA_SF_PRIVATE_KEY per memory) — unverified. Flagged in Slack — Yasin. Same 3 bell-backlog findings, counts unchanged (61/121/54); no ledger events since #13.
 
 ## Decisions
 
