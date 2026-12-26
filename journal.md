@@ -36,6 +36,7 @@ Format: `YYYY-MM-DD — item — evidence — owner`.
 - 2026-12-23 — 07:55 UTC run: no ledger events since #13; same 3 bell-backlog findings, counts unchanged (61/121/54); no non-healthy watchdog_incidents. Nothing posted.
 - 2026-12-24 — 07:55 UTC run: NEW Active Ants watchdog incidents (watchdog_incidents): `aa-invoice-sheet` error "GOOGLE_SERVICE_ACCOUNT_JSON is not set" (opened 23 Dec 10:30, alerted 24 Dec 07:00); `aa-dwh-upstream` stale "never" and `aa-invoice-sheet-upstream` stale "never" (both opened 24 Dec 07:00; aa-dwh-sync itself healthy). Likely missing Vercel env vars (GOOGLE_SERVICE_ACCOUNT_JSON; AA_SF_PRIVATE_KEY per memory) — unverified. Flagged in Slack — Yasin. Same 3 bell-backlog findings, counts unchanged (61/121/54); no ledger events since #13.
 - 2026-12-25 — 07:55 UTC run: no ledger events since #13; same 3 bell-backlog findings, counts unchanged (61/121/54). Already-flagged AA incidents (`aa-invoice-sheet` error, `aa-dwh-upstream` / `aa-invoice-sheet-upstream` stale) still open at 07:30 UTC, unchanged; no other non-healthy watchdog rows. Nothing posted.
+- 2026-12-26 — 07:55 UTC run: no ledger events since #13; same 3 bell-backlog findings, counts unchanged (61/121/54). Already-flagged AA incidents (`aa-invoice-sheet` error, `aa-dwh-upstream` / `aa-invoice-sheet-upstream` stale) still open at 07:30 UTC, unchanged; no other non-healthy watchdog rows. Nothing posted.
 
 ## Decisions
 
