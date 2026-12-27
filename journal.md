@@ -37,6 +37,7 @@ Format: `YYYY-MM-DD — item — evidence — owner`.
 - 2026-12-24 — 07:55 UTC run: NEW Active Ants watchdog incidents (watchdog_incidents): `aa-invoice-sheet` error "GOOGLE_SERVICE_ACCOUNT_JSON is not set" (opened 23 Dec 10:30, alerted 24 Dec 07:00); `aa-dwh-upstream` stale "never" and `aa-invoice-sheet-upstream` stale "never" (both opened 24 Dec 07:00; aa-dwh-sync itself healthy). Likely missing Vercel env vars (GOOGLE_SERVICE_ACCOUNT_JSON; AA_SF_PRIVATE_KEY per memory) — unverified. Flagged in Slack — Yasin. Same 3 bell-backlog findings, counts unchanged (61/121/54); no ledger events since #13.
 - 2026-12-25 — 07:55 UTC run: no ledger events since #13; same 3 bell-backlog findings, counts unchanged (61/121/54). Already-flagged AA incidents (`aa-invoice-sheet` error, `aa-dwh-upstream` / `aa-invoice-sheet-upstream` stale) still open at 07:30 UTC, unchanged; no other non-healthy watchdog rows. Nothing posted.
 - 2026-12-26 — 07:55 UTC run: no ledger events since #13; same 3 bell-backlog findings, counts unchanged (61/121/54). Already-flagged AA incidents (`aa-invoice-sheet` error, `aa-dwh-upstream` / `aa-invoice-sheet-upstream` stale) still open at 07:30 UTC, unchanged; no other non-healthy watchdog rows. Nothing posted.
+- 2026-12-27 — 07:55 UTC run: Inbound Portal connector failed to connect (CONNECT_TIMEOUT, retried ~3 min), so assistant_findings / ledger / watchdog_incidents NOT read; no brief possible. Last known (26 Dec): 3 bell-backlog findings + 3 AA watchdog incidents. Notified Yasin once — Yasin (check connector / portal MCP).
 
 ## Decisions
 
