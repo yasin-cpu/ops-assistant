@@ -43,6 +43,7 @@ Format: `YYYY-MM-DD — item — evidence — owner`.
 - 2026-12-30 — 07:55 UTC run: `trace-feed-inbound` resolved 30 Dec 01:30 UTC (watchdog_incidents, last refresh 6.5h) — closes the 29 Dec flag. No ledger events since #13; AA incidents (`aa-invoice-sheet` error, `aa-dwh-upstream` / `aa-invoice-sheet-upstream` stale) unchanged; 3 bell backlogs unchanged (61/121/54). Nothing posted.
 - 2026-12-31 — 07:55 UTC run: no ledger events since #13; AA incidents (`aa-invoice-sheet` error, `aa-dwh-upstream` / `aa-invoice-sheet-upstream` stale) unchanged at 07:30 UTC; 3 bell backlogs unchanged (61/121/54); no other non-healthy watchdog rows. Nothing posted.
 - 2027-01-01 — 07:55 UTC run: connector OK. No ledger events since #13; same 3 bell-backlog findings, counts unchanged (61/121/54); already-flagged AA watchdog incidents (`aa-invoice-sheet` error, `aa-dwh-upstream`/`aa-invoice-sheet-upstream` stale) still open at 07:30 UTC, unchanged. Nothing posted.
+- 2027-01-02 — 07:55 UTC run: connector OK. No ledger events since #13; same 3 bell-backlog findings, counts unchanged (61/121/54); already-flagged AA watchdog incidents (`aa-invoice-sheet` error, `aa-dwh-upstream`/`aa-invoice-sheet-upstream` stale) unchanged at 07:30 UTC; nothing else non-healthy. Nothing posted.
 
 ## Decisions
 
